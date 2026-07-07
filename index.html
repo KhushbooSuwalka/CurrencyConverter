@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexChange | Premium Real-Time Currency Converter</title>
+  <meta name="description"
+    content="Convert currencies in real-time with ApexChange. Access instant exchange rates, interactive historical trends, and premium analytical charts." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- CSS -->
+  <link href="style.css" rel="stylesheet" />
+
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Chart.js for beautiful charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <!-- Background glow elements -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <div class="glow-orb orb-3"></div>
+
+  <header>
+    <nav class="navbar container-layout">
+      <div class="logo">
+        <i class="fa-solid fa-chart-line logo-icon"></i>
+        <span>Apex<span class="gradient-text">Change</span></span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#converter-section">Converter</a></li>
+        <li><a href="#chart-section">Trends</a></li>
+        <li><a href="#trending-section">Live Rates</a></li>
+        <li><a href="#features-section">Features</a></li>
+      </ul>
+      <div class="nav-action">
+        <a href="#converter-section" class="btn btn-secondary">Get Rates</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container-layout">
+    <!-- Hero Section -->
+    <section id="converter-section" class="hero-section">
+      <div class="hero-content">
+        <div class="badge">
+          <span class="badge-dot"></span> Real-Time Rates Updated Instantly
+        </div>
+        <h1>Global currency exchange, <span class="gradient-text">reimagined.</span></h1>
+        <p class="hero-lead">
+          Experience lightning-fast currency conversion with institutional-grade accuracy, live market analytics, and
+          interactive historical charts.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-value">150+</div>
+            <div class="stat-label">Currencies</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">24/7</div>
+            <div class="stat-label">Market Sync</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">0.05s</div>
+            <div class="stat-label">Execution</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="converter-card glass-card">
+        <h2 class="card-title">Convert Currency</h2>
+        <form id="currency-converter-form">
+          <div class="amount-group">
+            <label for="amount-input">Enter Amount</label>
+            <div class="input-wrapper">
+              <span class="currency-symbol">$</span>
+              <input id="amount-input" value="1.00" type="number" min="0" step="any" placeholder="0.00" required />
+            </div>
+          </div>
+
+          <div class="dropdown-group">
+            <div class="select-box from-box">
+              <label for="from-currency-select">From</label>
+              <div class="select-container-custom">
+                <img id="from-flag" class="flag-icon" src="https://flagsapi.com/US/flat/64.png" alt="US Flag" />
+                <select id="from-currency-select" name="from"></select>
+              </div>
+            </div>
+
+            <button type="button" id="swap-currencies-btn" aria-label="Swap Currencies" class="swap-btn">
+              <i class="fa-solid fa-arrows-rotate"></i>
+            </button>
+
+            <div class="select-box to-box">
+              <label for="to-currency-select">To</label>
+              <div class="select-container-custom">
+                <img id="to-flag" class="flag-icon" src="https://flagsapi.com/IN/flat/64.png" alt="India Flag" />
+                <select id="to-currency-select" name="to"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="msg-box" id="result-message-box">
+            <div class="msg">1 USD = 83.45 INR</div>
+          </div>
+
+          <button type="submit" id="get-rate-btn" class="btn btn-primary">
+            <span>Get Exchange Rate</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Chart / Historical Trend Section -->
+    <section id="chart-section" class="chart-section-layout glass-card">
+      <div class="chart-header">
+        <div>
+          <h3>Market Trend Analysis</h3>
+          <p>Interactive 7-day rate trajectory for the selected pair</p>
+        </div>
+        <div class="chart-badge" id="chart-pair-label">USD / INR</div>
+      </div>
+      <div class="chart-container">
+        <canvas id="exchangeChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Live Trending Rates -->
+    <section id="trending-section" class="trending-section">
+      <div class="section-header">
+        <h2>Popular Exchange Rates</h2>
+        <p>Click any pair to instantly load it into the converter above.</p>
+      </div>
+
+      <div class="trending-grid">
+        <div class="trending-card glass-card" id="pair-usd-eur" data-from="USD" data-to="EUR">
+          <div class="pair-info">
+            <div class="pair-flags">
+              <img src="https://flagsapi.com/US/flat/64.png" alt="US" />
+              <img src="https://flagsapi.com/FR/flat/64.png" alt="EU" />
+            </div>
+            <div>
+              <span class="pair-title">USD / EUR</span>
+              <span class="pair-subtitle">US Dollar to Euro</span>
+            </div>
+          </div>
+          <div class="pair-value" id="val-usd-eur">0.9250</div>
+        </div>
+
+        <div class="trending-card glass-card" id="pair-usd-gbp" data-from="USD" data-to="GBP">
+          <div class="pair-info">
+            <div class="pair-flags">
+              <img src="https://flagsapi.com/US/flat/64.png" alt="US" />
+              <img src="https://flagsapi.com/GB/flat/64.png" alt="UK" />
+            </div>
+            <div>
+              <span class="pair-title">USD / GBP</span>
+              <span class="pair-subtitle">US Dollar to Pound</span>
+            </div>
+          </div>
+          <div class="pair-value" id="val-usd-gbp">0.7850</div>
+        </div>
+
+        <div class="trending-card glass-card" id="pair-eur-gbp" data-from="EUR" data-to="GBP">
+          <div class="pair-info">
+            <div class="pair-flags">
+              <img src="https://flagsapi.com/FR/flat/64.png" alt="EU" />
+              <img src="https://flagsapi.com/GB/flat/64.png" alt="UK" />
+            </div>
+            <div>
+              <span class="pair-title">EUR / GBP</span>
+              <span class="pair-subtitle">Euro to Pound</span>
+            </div>
+          </div>
+          <div class="pair-value" id="val-eur-gbp">0.8490</div>
+        </div>
+
+        <div class="trending-card glass-card" id="pair-usd-jpy" data-from="USD" data-to="JPY">
+          <div class="pair-info">
+            <div class="pair-flags">
+              <img src="https://flagsapi.com/US/flat/64.png" alt="US" />
+              <img src="https://flagsapi.com/JP/flat/64.png" alt="JP" />
+            </div>
+            <div>
+              <span class="pair-title">USD / JPY</span>
+              <span class="pair-subtitle">US Dollar to Yen</span>
+            </div>
+          </div>
+          <div class="pair-value" id="val-usd-jpy">157.25</div>
+        </div>
+
+        <div class="trending-card glass-card" id="pair-usd-cad" data-from="USD" data-to="CAD">
+          <div class="pair-info">
+            <div class="pair-flags">
+              <img src="https://flagsapi.com/US/flat/64.png" alt="US" />
+              <img src="https://flagsapi.com/CA/flat/64.png" alt="CA" />
+            </div>
+            <div>
+              <span class="pair-title">USD / CAD</span>
+              <span class="pair-subtitle">US Dollar to Canadian Dollar</span>
+            </div>
+          </div>
+          <div class="pair-value" id="val-usd-cad">1.3740</div>
+        </div>
+
+        <div class="trending-card glass-card" id="pair-usd-inr" data-from="USD" data-to="INR">
+          <div class="pair-info">
+            <div class="pair-flags">
+              <img src="https://flagsapi.com/US/flat/64.png" alt="US" />
+              <img src="https://flagsapi.com/IN/flat/64.png" alt="IN" />
+            </div>
+            <div>
+              <span class="pair-title">USD / INR</span>
+              <span class="pair-subtitle">US Dollar to Rupee</span>
+            </div>
+          </div>
+          <div class="pair-value" id="val-usd-inr">83.4500</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features-section" class="features-section">
+      <div class="section-header">
+        <h2>Engineered for Precision</h2>
+        <p>Our platform handles currency conversion with advanced tech integrations.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card glass-card">
+          <div class="feature-icon">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <h4>Instant Updates</h4>
+          <p>Rates are fetched dynamically from robust networks, keeping you aligned with real-time volatility.</p>
+        </div>
+
+        <div class="feature-card glass-card">
+          <div class="feature-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h4>Secure & Private</h4>
+          <p>Fully client-side computations ensure your conversion patterns and queries remain completely private.</p>
+        </div>
+
+        <div class="feature-card glass-card">
+          <div class="feature-icon">
+            <i class="fa-solid fa-circle-nodes"></i>
+          </div>
+          <h4>150+ Currencies</h4>
+          <p>Covering global markets, from major reserve assets to emerging economies and popular currencies.</p>
+        </div>
+
+        <div class="feature-card glass-card">
+          <div class="feature-icon">
+            <i class="fa-solid fa-chart-area"></i>
+          </div>
+          <h4>Advanced Analytics</h4>
+          <p>Interactive 7-day trend maps help you visualize and interpret market trends visually.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+      <div class="section-header">
+        <h2>Frequently Asked Questions</h2>
+        <p>Find answers to common questions about exchange rates and how our tool calculates conversions.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item glass-card">
+          <div class="faq-question">
+            <h4>Where does the currency data come from?</h4>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Our exchange rates are sourced dynamically from the open-source currency API powered by JSDelivr and
+              GitHub, capturing market values updated multiple times daily.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card">
+          <div class="faq-question">
+            <h4>Are there any conversion fees?</h4>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>No, ApexChange is completely free to use. We display interbank mid-market exchange rates without any
+              added spread, markup, or transactional fees.</p>
+          </div>
+        </div>
+
+        <div class="faq-item glass-card">
+          <div class="faq-question">
+            <h4>How do I swap the currencies?</h4>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Simply click the swap button (the circle icon with rotating arrows) in the center of the converter to
+              immediately invert your source and destination currencies.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container-layout footer-content">
+      <div class="footer-brand">
+        <div class="logo">
+          <i class="fa-solid fa-chart-line logo-icon"></i>
+          <span>Apex<span class="gradient-text">Change</span></span>
+        </div>
+        <p>Providing premium exchange analytics and real-time conversion widgets for global currencies.</p>
+      </div>
+      <div class="footer-links">
+        <h5>Navigate</h5>
+        <ul>
+          <li><a href="#converter-section">Converter</a></li>
+          <li><a href="#chart-section">Trends</a></li>
+          <li><a href="#trending-section">Live Rates</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h5>Developer</h5>
+        <ul>
+          <li><a href="#">API Source</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ApexChange. All rights are reserved.</p>
+    </div>
+  </footer>
+
+  <script src="codes.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // FAQ Expand/Collapse functionality
+    document.querySelectorAll('.faq-question').forEach(item => {
+      item.addEventListener('click', () => {
+        const parent = item.parentElement;
+        const isActive = parent.classList.contains('active');
+
+        // Close all FAQs first
+        document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+
+        if (!isActive) {
+          parent.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

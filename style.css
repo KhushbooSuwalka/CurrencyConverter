@@ -123,6 +123,7 @@ body {
    ========================================================================== */
 .gradient-text {
   background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -545,7 +546,7 @@ header {
 }
 
 /* Custom arrow for select dropdown with transition */
-.select-container-custom::after {
+/* .select-container-custom::after {
   content: '\f107';
   font-family: 'Font Awesome 6 Free';
   font-weight: 900;
@@ -559,7 +560,7 @@ header {
 .select-container-custom.active::after {
   transform: rotate(180deg);
   color: var(--secondary-color);
-}
+} */
 
 .swap-btn {
   width: 3.2rem;
